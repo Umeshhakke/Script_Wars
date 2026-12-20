@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelReplay — 16×16 Pixel Art Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="studio">
+    <header class="studio__header">
+      <span class="badge">TASK_02 // 100 PTS</span>
+      <h1>PixelReplay</h1>
+      <p class="subtitle">16×16 DOM-grid studio with branching Undo/Redo &amp; Time-Lapse Replay</p>
+    </header>
+
+    <section class="toolbar" aria-label="Drawing tools">
+      <div class="toolbar__group">
+        <button type="button" class="tool-btn is-active" data-tool="brush">Brush</button>
+        <button type="button" class="tool-btn" data-tool="eraser">Eraser</button>
+        <button type="button" class="tool-btn" data-tool="bucket">Bucket Fill</button>
+      </div>
+
+      <div class="toolbar__group" id="palette" aria-label="Color palette">
+        <button type="button" class="swatch is-active" data-color="#0f172a" style="--c:#0f172a" aria-label="Ink"></button>
+        <button type="button" class="swatch" data-color="#ef4444" style="--c:#ef4444" aria-label="Red"></button>
+        <button type="button" class="swatch" data-color="#f59e0b" style="--c:#f59e0b" aria-label="Amber"></button>
+        <button type="button" class="swatch" data-color="#22c55e" style="--c:#22c55e" aria-label="Green"></button>
+        <button type="button" class="swatch" data-color="#06b6d4" style="--c:#06b6d4" aria-label="Cyan"></button>
+        <button type="button" class="swatch" data-color="#a855f7" style="--c:#a855f7" aria-label="Purple"></button>
+        <label class="picker-label">
+          Custom
+          <input type="color" id="color-picker" value="#a3e635" />
+        </label>
+      </div>
+
+      <div class="toolbar__group">
+        <button type="button" id="undo-btn">Undo</button>
+        <button type="button" id="redo-btn">Redo</button>
+        <button type="button" id="clear-btn">Clear Board</button>
+        <button type="button" id="export-btn">Export PNG</button>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div id="grid" class="grid" role="grid" aria-label="16 by 16 pixel canvas"></div>
+
+      <aside class="replay-panel" aria-label="Time-lapse replay controls">
+        <h2>Time-Lapse Replay</h2>
+        <div class="speed-group">
+          <button type="button" class="speed-btn is-active" data-speed="1">1x</button>
+          <button type="button" class="speed-btn" data-speed="2">2x</button>
+          <button type="button" class="speed-btn" data-speed="4">4x</button>
+        </div>
+        <button type="button" id="replay-btn" class="primary-btn">Replay</button>
+        <output id="status-output">Ready · 0 actions logged</output>
+      </aside>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
