@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
+  <title>LogStream 50K — Virtualized Terminal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+        <h1>LOGSTREAM_50K.JS</h1>
+        <span id="streamBadge" class="status-badge">LIVE</span>
+    </div>
+    <div class="controls">
+      <button id="toggleStreamBtn" type="button">Pause Stream</button>
+      <button id="jumpLatestBtn" type="button" class="hidden">Jump to Latest</button>
+    </div>
+  </header>
+
+  <section class="toolbar">
+    <div class="levels" role="group" aria-label="Log levels">
+      <label><input type="checkbox" class="level-cb" value="INFO" checked /> INFO</label>
+      <label><input type="checkbox" class="level-cb" value="WARN" checked /> WARN</label>
+      <label><input type="checkbox" class="level-cb" value="ERROR" checked /> ERROR</label>
+      <label><input type="checkbox" class="level-cb" value="DEBUG" checked /> DEBUG</label>
+    </div>
+
+    <div class="search-group">
+      <input id="searchInput" type="search" placeholder="Search logs (plain text or /regex/)..." autocomplete="off" />
+      <label class="regex-toggle"><input id="regexCheckbox" type="checkbox" /> Regex</label>
+      <button id="prevMatchBtn" type="button" disabled>Prev</button>
+      <button id="nextMatchBtn" type="button" disabled>Next</button>
+      <span id="matchCount" class="match-count">0 matches</span>
+      <span id="searchError" class="search-error" role="alert"></span>
+    </div>
+  </section>
+
+  <section class="stats-bar">
+    <div class="stats-left">
+        <span>Total Logs: <strong id="statTotal">0</strong></span>
+        <span>Filtered Count: <strong id="statFiltered">0</strong></span>
+        <span>Active DOM Nodes: <strong id="statDom">0</strong></span>
+    </div>
+    <div class="spark-wrap">
+        <span class="spark-label">ERR/s</span>
+        <canvas id="errorSparkline" width="160" height="22" aria-label="Error rate sparkline"></canvas>
+    </div>
+</section>
+
+  <main id="viewport" class="viewport" tabindex="0">
+    <div id="spacer" class="spacer">
+      <div id="pool" class="pool"></div>
+    </div>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
