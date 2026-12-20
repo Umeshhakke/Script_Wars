@@ -23,6 +23,17 @@ const els = {
   historyList: document.getElementById("history-list"),
 };
 
+const popupEls = {
+  root: document.getElementById("auth-popup"),
+  card: document.getElementById("auth-popup-card"),
+  badge: document.getElementById("auth-popup-badge"),
+  title: document.getElementById("auth-popup-title"),
+  meta: document.getElementById("auth-popup-meta"),
+  close: document.getElementById("auth-popup-close"),
+};
+
+let popupTimer = null;
+
 function getIntervals(timestamps) {
   const deltas = [];
   for (let i = 1; i < timestamps.length; i++) {
@@ -118,9 +129,46 @@ function renderBars(perGap) {
 
 function renderHistory() {
   els.historyList.innerHTML = state.history
-    .map((entry) => `<li>${entry.granted ? "UNLOCKED" : "DENIED"} — ${entry.score.toFixed(1)}%</li>`)
+    .map((entry) => {
+      const cls = entry.granted ? "is-unlocked" : "is-denied";
+      const label = entry.granted ? "UNLOCKED" : "DENIED";
+      return `<li class="${cls}"><span>${label}</span><span>${entry.score.toFixed(1)}%</span></li>`;
+    })
     .join("");
 }
+
+function setVerifyStatus(granted, text) {
+  els.verifyStatus.classList.remove("is-unlocked", "is-denied");
+  if (granted === true) els.verifyStatus.classList.add("is-unlocked");
+  if (granted === false) els.verifyStatus.classList.add("is-denied");
+  els.verifyStatus.textContent = text;
+}
+
+function showAuthPopup(granted, metaText, autoHideMs = 2600) {
+  clearTimeout(popupTimer);
+  popupEls.card.classList.remove("is-granted", "is-denied");
+  popupEls.card.classList.add(granted ? "is-granted" : "is-denied");
+  popupEls.badge.textContent = granted ? "BIOMETRIC MATCH" : "RHYTHM MISMATCH";
+  popupEls.title.textContent = granted ? "ACCESS GRANTED" : "ACCESS DENIED";
+  popupEls.meta.textContent = metaText;
+  popupEls.root.hidden = false;
+  popupEls.close.focus();
+
+  popupTimer = setTimeout(hideAuthPopup, autoHideMs);
+}
+
+function hideAuthPopup() {
+  clearTimeout(popupTimer);
+  popupEls.root.hidden = true;
+}
+
+popupEls.close.addEventListener("click", hideAuthPopup);
+popupEls.root.addEventListener("click", (e) => {
+  if (e.target.hasAttribute("data-close-popup")) hideAuthPopup();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !popupEls.root.hidden) hideAuthPopup();
+});
 
 attachInputHygiene(
   els.enrollInput,
@@ -176,7 +224,7 @@ els.enrollForm.addEventListener("submit", (e) => {
 els.verifyForm.addEventListener("submit", (e) => {
   e.preventDefault();
   if (!state.profile) {
-    els.verifyStatus.textContent = "Enroll a passphrase first.";
+    setVerifyStatus(null, "Enroll a passphrase first.");
     return;
   }
 
@@ -188,7 +236,11 @@ els.verifyForm.addEventListener("submit", (e) => {
   els.verifyInput.value = "";
 
   if (phrase !== state.profile.phrase) {
-    els.verifyStatus.textContent = "DENIED — Passphrase mismatch (0.0%).";
+    setVerifyStatus(false, "DENIED — Passphrase mismatch (0.0%).");
+    state.history.unshift({ granted: false, score: 0 });
+    state.history = state.history.slice(0, HISTORY_LIMIT);
+    renderHistory();
+    showAuthPopup(false, "Passphrase mismatch · Similarity: 0.0%");
     return;
   }
 
@@ -200,7 +252,14 @@ els.verifyForm.addEventListener("submit", (e) => {
   state.history = state.history.slice(0, HISTORY_LIMIT);
   renderHistory();
 
-  els.verifyStatus.textContent = `${granted ? "UNLOCKED" : "DENIED"} — Similarity: ${result.score.toFixed(1)}%`;
+  setVerifyStatus(
+    granted,
+    `${granted ? "UNLOCKED" : "DENIED"} — Similarity: ${result.score.toFixed(1)}%`
+  );
+  showAuthPopup(
+    granted,
+    `Similarity: ${result.score.toFixed(1)}% · Tolerance: ${els.slider.value}%`
+  );
 });
 
 els.resetBtn.addEventListener("click", () => {

@@ -14,7 +14,7 @@
       <h2 id="enroll-heading">1. Enroll Rhythm (3x)</h2>
       <form id="enroll-form">
         <label for="enroll-phrase">Passphrase</label>
-        <input id="enroll-phrase" type="text" autocomplete="off" required />
+        <input id="enroll-phrase" type="text" autocomplete="off" placeholder="e.g. script wars 2026" required />
         <button type="submit">Record Attempt</button>
         <button type="button" id="reset-profile">Reset Profile</button>
       </form>
@@ -25,7 +25,7 @@
       <h2 id="verify-heading">2. Verify Rhythm</h2>
       <form id="verify-form">
         <label for="verify-phrase">Type Passphrase</label>
-        <input id="verify-phrase" type="text" autocomplete="off" required />
+        <input id="verify-phrase" type="text" autocomplete="off" placeholder="Type enrolled passphrase..." required />
 
         <label for="tolerance-slider">
           Tolerance: <span id="tolerance-value">35%</span>
@@ -47,6 +47,17 @@
       <ul id="history-list"></ul>
     </section>
   </main>
+
+  <div id="auth-popup" class="auth-popup" role="dialog" aria-modal="true" aria-live="assertive" hidden>
+    <div class="auth-popup__backdrop" data-close-popup></div>
+    <div class="auth-popup__card" id="auth-popup-card">
+      <div class="auth-popup__badge" id="auth-popup-badge">STATUS</div>
+      <h3 class="auth-popup__title" id="auth-popup-title">ACCESS GRANTED</h3>
+      <p class="auth-popup__meta" id="auth-popup-meta">Rhythm match: 92.4%</p>
+      <button type="button" class="auth-popup__close" id="auth-popup-close">Continue</button>
+    </div>
+  </div>
+
   <script src="app.js"></script>
 </body>
 </html>
