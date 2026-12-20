@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GateCraft Pro — Digital Logic Simulator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">GATECRAFT.PRO <span>// EDU EDITION</span></div>
+
+    <div class="controls">
+      <button id="btn-play" class="btn accent">Play</button>
+      <button id="btn-pause" class="btn" disabled>Pause</button>
+      <button id="btn-step" class="btn">Step</button>
+      <label class="speed-label">
+        Speed
+        <input id="tick-speed" type="range" min="1" max="20" value="4" />
+        <span id="speed-val">4 Hz</span>
+      </label>
+      <span class="tick-badge">TICK: <strong id="tick-count">0</strong></span>
+      <button id="btn-undo" class="btn" title="Ctrl+Z">Undo</button>
+      <button id="btn-redo" class="btn" title="Ctrl+Y">Redo</button>
+    </div>
+
+    <div class="io-controls">
+      <select id="preset-select" class="btn">
+        <option value="">Load Preset...</option>
+        <option value="sr">SR-Latch (NOR Feedback)</option>
+        <option value="ha">Half Adder</option>
+        <option value="fa">Full Adder</option>
+        <option value="osc">Clocked Oscillator</option>
+      </select>
+      <button id="btn-truth" class="btn">Truth Table</button>
+      <button id="btn-export" class="btn">Export JSON</button>
+      <label class="btn file-btn">
+        Import JSON
+        <input id="file-import" type="file" accept=".json,application/json" hidden />
+      </label>
+      <button id="btn-clear" class="btn danger">Clear</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <h3>Sources &amp; Output</h3>
+      <button class="palette-btn" data-type="INPUT">+ Toggle Input</button>
+      <button class="palette-btn" data-type="CLOCK">+ Clock Pulse</button>
+      <button class="palette-btn" data-type="LED">+ LED Output</button>
+
+      <h3>Logic Gates</h3>
+      <button class="palette-btn" data-type="AND">+ AND Gate</button>
+      <button class="palette-btn" data-type="OR">+ OR Gate</button>
+      <button class="palette-btn" data-type="NOT">+ NOT Gate</button>
+      <button class="palette-btn" data-type="NAND">+ NAND Gate</button>
+      <button class="palette-btn" data-type="NOR">+ NOR Gate</button>
+      <button class="palette-btn" data-type="XOR">+ XOR Gate</button>
+      <button class="palette-btn" data-type="XNOR">+ XNOR Gate</button>
+
+      <div class="legend">
+        <h3>Lab Controls</h3>
+        <p>• <strong>Output → Input</strong> pin to wire.</p>
+        <p>• <strong>Click Input</strong> body to flip 0/1.</p>
+        <p>• <strong>Double-click gate</strong> to rename label.</p>
+        <p>• <strong>Click wire</strong> to delete wire.</p>
+        <p>• <strong>× button</strong> deletes gate + wires.</p>
+        <div class="signal-key">
+          <span><i class="dot high"></i> HIGH (1)</span>
+          <span><i class="dot low"></i> LOW (0)</span>
+        </div>
+      </div>
+    </aside>
+
+    <section class="main-col">
+      <div class="workspace-wrap">
+        <div id="workspace" class="workspace">
+          <svg id="wire-layer" class="wire-layer"></svg>
+          <div id="gate-layer" class="gate-layer"></div>
+        </div>
+      </div>
+
+      <section class="scope-panel">
+        <div class="scope-header">
+          <span>TIMING DIAGRAM (LAST 32 TICKS — CLOCK / INPUT / LED)</span>
+          <button id="btn-clear-scope" class="btn small">Clear Waveforms</button>
+        </div>
+        <canvas id="scope-canvas" width="1100" height="140"></canvas>
+      </section>
+    </section>
+  </main>
+
+  <footer id="status-bar" class="status-bar">Ready. Auto-saved to localStorage.</footer>
+
+  <!-- Truth Table Modal -->
+  <div id="truth-modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Combinational Truth Table</h3>
+        <button id="btn-close-modal" class="btn small danger">Close</button>
+      </div>
+      <p class="modal-note">
+        Evaluates all 2<sup>n</sup> input states using 2 settled ticks per row (up to 6 inputs).
+        For sequential circuits like SR-Latch, use the Timing Diagram.
+      </p>
+      <div id="truth-content" class="truth-content"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
