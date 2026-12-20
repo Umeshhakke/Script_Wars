@@ -3,16 +3,16 @@
 Task 02 submission for [Script Wars 2026](https://geekhaven-scriptwars-2026.vercel.app/) ([PixelReplay](https://geekhaven-scriptwars-2026.vercel.app/tasks/pixel-replay)), built in pure Vanilla HTML, CSS, and JavaScript with zero external libraries or frameworks.
 
 ## Live Deployment
-- **Live Site:** `https://scriptwars-pixelreplay-two.vercel.app/` *(replace before submitting)*
+- **Live Site:** `https://scriptwars-pixelreplay-two.vercel.app/` 
 - **Repository:** `https://github.com/Umeshhakke/Script_Wars`
 
 ## Screenshots & Demo
-Place your screenshots and recording in `images/` next to this `Readme.md`:
+
 
 - ![PixelReplay Studio Overview](images/overview.png)
-- [![Time-Lapse Replay in Progress](images/overview.png)](https://github.com/Umeshhakke/Script_Wars/blob/main/PixelReplay/images/demo.mp4)
+- [![Time-Lapse Replay in Progress](images/demo.mp4)](https://github.com/Umeshhakke/Script_Wars/blob/main/PixelReplay/images/demo.mp4)
 
-> Note: GitHub Markdown does not inline-play `.mp4` files committed directly to a repository (even after compression to **423 KB**, commit `be07385`). Clicking the preview card opens `images/demo.mp4`, or you can paste a GitHub `user-attachments` URL (uploaded via an issue or PR comment) on its own line if you want inline playback.
+
 > - **Demo video (`demo.mp4`):** [View on GitHub](https://github.com/Umeshhakke/Script_Wars/blob/main/PixelReplay/images/demo.mp4) · [Raw download](https://github.com/Umeshhakke/Script_Wars/raw/refs/heads/main/PixelReplay/images/demo.mp4) (**423 KB**)
 ## Features Implemented
 - **16×16 Interactive DOM Grid:** CSS Grid (`repeat(16, 1fr)`) with `data-index` cells and a single delegated pointer listener on `#grid`.
