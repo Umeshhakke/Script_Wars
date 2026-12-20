@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Script Wars — Project Showcase</title>
+  <style>
+    :root {
+      --bg: #070b12;
+      --surface: rgba(17, 24, 39, 0.84);
+      --surface-solid: #101725;
+      --surface-elevated: #172236;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --border: rgba(148, 163, 184, 0.16);
+      --ring: rgba(56, 189, 248, 0.35);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    *::-webkit-scrollbar {
+      display: none;
+    }
+
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(960px 520px at 14% -8%, rgba(56, 189, 248, 0.18), transparent 60%),
+        radial-gradient(820px 480px at 88% 0%, rgba(129, 140, 248, 0.16), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 11, 18, 0.84);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 16px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(129, 140, 248, 0.24));
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      box-shadow: 0 8px 24px -10px rgba(56, 189, 248, 0.55);
+    }
+
+    .brand h1 {
+      font-size: 1.18rem;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Main Hub */
+    #hub-view {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 36px 22px 72px;
+    }
+
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .hero h2 {
+      font-size: clamp(1.75rem, 3.1vw, 2.45rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      background: linear-gradient(90deg, #f8fafc 20%, #7dd3fc 65%, #a5b4fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      margin-top: 8px;
+      max-width: 56ch;
+      font-size: 0.95rem;
+    }
+
+    .stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .stat-pill strong { color: var(--text); }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .search {
+      flex: 1 1 260px;
+      max-width: 360px;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .search:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--ring);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--muted);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      color: #05101a;
+      background: var(--accent);
+      border-color: transparent;
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .grid.single-item {
+      grid-template-columns: minmax(0, 460px);
+      justify-content: start;
+    }
+
+    @media (max-width: 1020px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 680px) {
+      .grid,
+      .grid.single-item { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .card:hover,
+    .card:focus-visible {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.58);
+      box-shadow: 0 22px 44px -18px rgba(0, 0, 0, 0.82);
+      outline: none;
+    }
+
+    /* Strictly locked preview box so iframes never stretch card height */
+    .preview-wrap {
+      position: relative;
+      width: 100%;
+      height: 210px;
+      min-height: 210px;
+      max-height: 210px;
+      background: linear-gradient(180deg, var(--surface-elevated), var(--surface-solid));
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      z-index: 1;
+    }
+
+    .preview-frame {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1280px;
+      height: 800px;
+      border: 0;
+      transform-origin: top left;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .task-pill {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 5;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(129, 140, 248, 0.28));
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      color: #e0f2fe;
+      backdrop-filter: blur(8px);
+    }
+
+    .preview-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 6;
+      height: 24px;
+      line-height: 22px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0 9px;
+      border-radius: 999px;
+      background: rgba(7, 11, 18, 0.85);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      backdrop-filter: blur(6px);
+    }
+
+    .card-body {
+      position: relative;
+      z-index: 3;
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+      background: var(--surface-solid);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .card-title { font-size: 1.12rem; font-weight: 750; letter-spacing: -0.01em; }
+    .folder { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; color: var(--muted); }
+    .status { font-size: 0.85rem; color: #cbd5e1; }
+
+    .card-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .tag {
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.11);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.24);
+    }
+
+    .open-hint {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn:hover { border-color: var(--accent); }
+    .btn.active-mode {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.16);
+      color: #bae6fd;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #06101b;
+      border-color: transparent;
+    }
+
+    /* Viewer Modal / Fullscreen */
+    #viewer-view {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      flex-direction: column;
+      z-index: 50;
+    }
+
+    #viewer-view.active { display: flex; }
+
+    .topbar {
+      height: 60px;
+      padding: 0 18px;
+      background: var(--surface-solid);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 52;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    #viewer-title {
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .viewer-stage {
+      position: relative;
+      flex: 1;
+      background: #0b101b;
+      overflow: hidden;
+    }
+
+    #viewer-frame {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #fff;
+    }
+
+    .frame-note {
+      position: absolute;
+      left: 50%;
+      bottom: 18px;
+      z-index: 55;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      pointer-events: none;
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">⚔️</div>
+        <div>
+          <h1>Script Wars</h1>
+          <p>Umesh Pandit Hakke · Tasks 1–5</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn" id="mode-toggle" type="button" title="Switch card click behavior">Mode: Preview</button>
+        <a class="btn" href="https://github.com/Umeshhakke/Script_Wars" target="_blank" rel="noopener">GitHub Repo</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="hub-view">
+    <section class="hero">
+      <div>
+        <h2>Live Builds</h2>
+        <p> Click any card to inspect the live build with a Back button.</p>
+      </div>
+      <div class="stats">
+        <span class="stat-pill"><strong>5</strong> Tasks</span>
+        <span class="stat-pill"><strong>JS 63.2%</strong> · CSS 25.5% · HTML 11.3%</span>
+        <span class="stat-pill">Hosted on <strong>Vercel</strong></span>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <input id="search" class="search" type="search" placeholder="Search by task, name, or folder…" aria-label="Search projects" />
+      <div class="filters" id="filters"></div>
+    </div>
+
+    <section class="grid" id="project-grid" aria-live="polite"></section>
+  </main>
+
+  <section id="viewer-view" aria-label="Project Viewer">
+    <div class="topbar">
+      <div class="topbar-left">
+        <button class="btn" id="back-btn" type="button">← Back</button>
+        <span id="viewer-title"></span>
+      </div>
+      <a class="btn btn-primary" id="external-link" href="#" target="_blank" rel="noopener">Open in New Tab ↗</a>
+    </div>
+    <div class="viewer-stage">
+      <iframe id="viewer-frame" title="Live Project Preview" loading="lazy"></iframe>
+      <div class="frame-note">Blocked in frame? Use <strong>Open in New Tab ↗</strong>.</div>
+    </div>
+  </section>
+
+  <script>
+    const PROJECTS = [
+      {
+        id: "task-1",
+        task: "Task 1",
+        name: "CadenceLock",
+        folder: "CadenceLock/",
+        status: "Visual Updated",
+        url: "https://scriptwars-cadencelock.vercel.app/",
+        tags: ["Task-1", "HTML", "CSS", "JavaScript", "Vercel"]
+      },
+      {
+        id: "task-2",
+        task: "Task 2",
+        name: "PixelReplay",
+        folder: "PixelReplay/",
+        status: "Video demo",
+        url: "https://scriptwars-pixelreplay-two.vercel.app/",
+        tags: ["Task-2", "HTML", "CSS", "JavaScript", "Vercel"]
+      },
+      {
+        id: "task-3",
+        task: "Task 3",
+        name: "PortalTab",
+        folder: "portaltab/",
+        status: "Task 3 - Portaltab",
+        url: "https://portaltab-black.vercel.app/",
+        tags: ["Task-3", "HTML", "CSS", "JavaScript", "Vercel"]
+      },
+      {
+        id: "task-4",
+        task: "Task 4",
+        name: "LogStream 50K (Lite)",
+        folder: "LogStream_50K_(Lite)/",
+        status: "Task 04 LogStream 50K",
+        url: "https://logstream50k-lite.vercel.app/",
+        tags: ["Task-4", "HTML", "CSS", "JavaScript", "Vercel"]
+      },
+      {
+        id: "task-5",
+        task: "Task 5",
+        name: "GateCraft",
+        folder: "GateCraft/",
+        status: "Task 5 Gate Craft",
+        url: "https://gatecraft-blue.vercel.app/",
+        tags: ["Task-5", "HTML", "CSS", "JavaScript", "Vercel"]
+      }
+    ];
+
+    const FILTER_TAGS = ["All", "Task-1", "Task-2", "Task-3", "Task-4", "Task-5"];
+    let activeTag = "All";
+    let directRedirect = false;
+
+    const grid = document.getElementById("project-grid");
+    const filtersEl = document.getElementById("filters");
+    const searchEl = document.getElementById("search");
+    const modeToggle = document.getElementById("mode-toggle");
+    const hubView = document.getElementById("hub-view");
+    const viewerView = document.getElementById("viewer-view");
+    const viewerFrame = document.getElementById("viewer-frame");
+    const viewerTitle = document.getElementById("viewer-title");
+    const externalLink = document.getElementById("external-link");
+    const backBtn = document.getElementById("back-btn");
+
+    function updateModeButton() {
+      modeToggle.textContent = directRedirect ? "Mode: Redirect" : "Mode: Preview";
+      modeToggle.classList.toggle("active-mode", directRedirect);
+    }
+
+    function renderFilters() {
+      filtersEl.innerHTML = "";
+      FILTER_TAGS.forEach((tag) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "filter-btn" + (tag === activeTag ? " active" : "");
+        btn.textContent = tag;
+        btn.addEventListener("click", () => {
+          activeTag = tag;
+          renderFilters();
+          renderGrid();
+        });
+        filtersEl.appendChild(btn);
+      });
+    }
+
+    function fitPreviewFrames() {
+      document.querySelectorAll(".preview-wrap").forEach((wrap) => {
+        const frame = wrap.querySelector(".preview-frame");
+        if (!frame) return;
+        const scaleX = wrap.clientWidth / 1280;
+        const scaleY = wrap.clientHeight / 800;
+        const scale = Math.max(scaleX, scaleY);
+        frame.style.transform = `scale(${scale})`;
+      });
+    }
+
+    function renderGrid() {
+      const q = searchEl.value.trim().toLowerCase();
+      const filtered = PROJECTS.filter((p) => {
+        const matchesTag = activeTag === "All" || p.tags.includes(activeTag);
+        const matchesQuery =
+          !q ||
+          p.task.toLowerCase().includes(q) ||
+          p.name.toLowerCase().includes(q) ||
+          p.folder.toLowerCase().includes(q) ||
+          p.status.toLowerCase().includes(q);
+        return matchesTag && matchesQuery;
+      });
+
+      grid.classList.toggle("single-item", filtered.length === 1);
+      grid.innerHTML = "";
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty">No builds match "<strong>${escapeHtml(q)}</strong>".</div>`;
+        return;
+      }
+
+      filtered.forEach((project) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.tabIndex = 0;
+        card.innerHTML = `
+          <div class="preview-wrap">
+            <iframe class="preview-frame" src="${project.url}" title="${project.task} — ${project.name} live preview" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+            <span class="task-pill">${project.task}</span>
+            <span class="preview-badge">Live</span>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <h3 class="card-title">${project.task} · ${project.name}</h3>
+              <span class="folder">${project.folder}</span>
+            </div>
+            <p class="status">${project.status}</p>
+            <div class="card-footer">
+              <div class="tags">
+                ${project.tags.slice(0, 3).map((t) => `<span class="tag">${t}</span>`).join("")}
+              </div>
+              <span class="open-hint">${directRedirect ? "Open ↗" : "Preview →"}</span>
+            </div>
+          </div>
+        `;
+        const onActivate = () => {
+          if (directRedirect) {
+            window.location.href = project.url;
+          } else {
+            openProject(project, true);
+          }
+        };
+        card.addEventListener("click", onActivate);
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            onActivate();
+          }
+        });
+        grid.appendChild(card);
+      });
+
+      requestAnimationFrame(fitPreviewFrames);
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function openProject(project, pushHistory = true) {
+      viewerTitle.textContent = `${project.task}: ${project.name} — ${project.folder}`;
+      externalLink.href = project.url;
+      viewerFrame.src = project.url;
+      hubView.style.display = "none";
+      viewerView.classList.add("active");
+      if (pushHistory) {
+        history.pushState({ projectId: project.id }, "", `#${project.id}`);
+      }
+    }
+
+    function goBack(pushHistory = false) {
+      viewerView.classList.remove("active");
+      viewerFrame.src = "about:blank";
+      hubView.style.display = "block";
+      if (pushHistory) {
+        history.pushState({}, "", location.pathname + location.search);
+      }
+      requestAnimationFrame(fitPreviewFrames);
+    }
+
+    modeToggle.addEventListener("click", () => {
+      directRedirect = !directRedirect;
+      updateModeButton();
+      renderGrid();
+    });
+
+    searchEl.addEventListener("input", renderGrid);
+    backBtn.addEventListener("click", () => goBack(true));
+    window.addEventListener("resize", fitPreviewFrames);
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && viewerView.classList.contains("active")) {
+        goBack(true);
+      }
+    });
+
+    window.addEventListener("popstate", (e) => {
+      const id = e.state && e.state.projectId;
+      const match = PROJECTS.find((p) => p.id === id);
+      if (match) openProject(match, false);
+      else goBack(false);
+    });
+
+    updateModeButton();
+    renderFilters();
+    renderGrid();
+
+    const initialHash = location.hash.replace(/^#/, "");
+    const initialProject = PROJECTS.find((p) => p.id === initialHash);
+    if (initialProject) openProject(initialProject, false);
+  </script>
+</body>
+</html>
