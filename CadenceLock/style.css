@@ -1,0 +1,58 @@
+:root {
+  --match: #16a34a;
+  --mismatch: #dc2626;
+  --bar-ratio: 0.5;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  margin: 0;
+  padding: 2rem;
+  background: #f5f5f5;
+  color: #111;
+}
+
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  display: grid;
+  gap: 1.25rem;
+}
+
+section {
+  background: #fff;
+  border: 2px solid #111;
+  padding: 1rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.bars {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 90px 1fr 70px;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.bar-track {
+  height: 14px;
+  background: #e5e7eb;
+  position: relative;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  width: calc(var(--bar-ratio, 0) * 100%);
+  background: var(--mismatch);
+  transition: width 160ms ease, background-color 160ms ease;
+}
+
+.bar-fill.is-match {
+  background: var(--match);
+}

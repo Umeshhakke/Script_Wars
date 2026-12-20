@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CadenceLock (Lite)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <h1>CadenceLock (Lite)</h1>
+
+    <section aria-labelledby="enroll-heading">
+      <h2 id="enroll-heading">1. Enroll Rhythm (3x)</h2>
+      <form id="enroll-form">
+        <label for="enroll-phrase">Passphrase</label>
+        <input id="enroll-phrase" type="text" autocomplete="off" required />
+        <button type="submit">Record Attempt</button>
+        <button type="button" id="reset-profile">Reset Profile</button>
+      </form>
+      <output id="enroll-status">Attempts recorded: 0 / 3</output>
+    </section>
+
+    <section aria-labelledby="verify-heading">
+      <h2 id="verify-heading">2. Verify Rhythm</h2>
+      <form id="verify-form">
+        <label for="verify-phrase">Type Passphrase</label>
+        <input id="verify-phrase" type="text" autocomplete="off" required />
+
+        <label for="tolerance-slider">
+          Tolerance: <span id="tolerance-value">35%</span>
+        </label>
+        <input id="tolerance-slider" type="range" min="10" max="80" value="35" />
+
+        <button type="submit">Unlock</button>
+      </form>
+      <output id="verify-status">Waiting for attempt…</output>
+    </section>
+
+    <section aria-labelledby="cadence-heading">
+      <h2 id="cadence-heading">Live Cadence Comparison</h2>
+      <div id="cadence-bars" class="bars"></div>
+    </section>
+
+    <section aria-labelledby="history-heading">
+      <h2 id="history-heading">Attempt History (Last 5)</h2>
+      <ul id="history-list"></ul>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
