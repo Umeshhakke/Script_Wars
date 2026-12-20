@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PortalTab — Cross-Window Physics Sandbox</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="hud">
+      <div class="hud-group">
+        <span class="badge" id="status-badge">STANDALONE</span>
+        <span class="meta">ID: <code id="window-id">...</code></span>
+        <span class="meta" id="peer-info">Peers: 0</span>
+        <span class="meta" id="bounds-info">Bounds: -</span>
+        <span class="meta" id="transfer-info">Handoffs: 0</span>
+      </div>
+      <div class="hud-group">
+        <button id="spawn-btn" type="button">Reset / Spawn Ball</button>
+        <button id="clear-btn" type="button" class="secondary">Clear Balls</button>
+        <button id="trail-btn" type="button" class="secondary">Trails: ON</button>
+      </div>
+    </header>
+
+    <div id="portal-left" class="portal-glow portal-left" aria-hidden="true"></div>
+    <div id="portal-right" class="portal-glow portal-right" aria-hidden="true"></div>
+    <div id="portal-top" class="portal-glow portal-top" aria-hidden="true"></div>
+    <div id="portal-bottom" class="portal-glow portal-bottom" aria-hidden="true"></div>
+
+    <canvas id="scene"></canvas>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

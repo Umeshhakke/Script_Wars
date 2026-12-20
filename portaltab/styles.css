@@ -1,0 +1,138 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0b0f17;
+  color: #e6edf3;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+#scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.hud {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.hud-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  background: rgba(17, 24, 39, 0.88);
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  pointer-events: auto;
+}
+
+.badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 700;
+  background: #30363d;
+  color: #f0f6fc;
+}
+
+.badge.connected {
+  background: #0284c7;
+  color: #ffffff;
+}
+
+button {
+  background: #238636;
+  color: #ffffff;
+  border: 1px solid #2ea043;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #2ea043;
+}
+
+button.secondary {
+  background: #21262d;
+  border-color: #30363d;
+}
+
+button.secondary:hover {
+  background: #30363d;
+}
+
+.portal-glow {
+  position: fixed;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+  transition: opacity 0.14s ease;
+}
+
+.portal-left,
+.portal-right {
+  top: 0;
+  bottom: 0;
+  width: 18px;
+}
+
+.portal-left {
+  left: 0;
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.9), rgba(56, 189, 248, 0));
+  box-shadow: inset 6px 0 18px rgba(56, 189, 248, 0.75);
+}
+
+.portal-right {
+  right: 0;
+  background: linear-gradient(270deg, rgba(56, 189, 248, 0.9), rgba(56, 189, 248, 0));
+  box-shadow: inset -6px 0 18px rgba(56, 189, 248, 0.75);
+}
+
+.portal-top,
+.portal-bottom {
+  left: 0;
+  right: 0;
+  height: 18px;
+}
+
+.portal-top {
+  top: 0;
+  background: linear-gradient(180deg, rgba(52, 211, 153, 0.9), rgba(52, 211, 153, 0));
+  box-shadow: inset 0 6px 18px rgba(52, 211, 153, 0.75);
+}
+
+.portal-bottom {
+  bottom: 0;
+  background: linear-gradient(0deg, rgba(52, 211, 153, 0.9), rgba(52, 211, 153, 0));
+  box-shadow: inset 0 -6px 18px rgba(52, 211, 153, 0.75);
+}
+
+.portal-glow.active {
+  opacity: 1;
+}
